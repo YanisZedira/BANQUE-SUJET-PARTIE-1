@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sociologie de l'éducation — Les Inégalités Scolaires (Partie 1 & 2)</title>
+<meta name="description" content="Fiches de révision développées : Massification, Démocratisation et Inégalités" />
+<style>
+  :root{
+    --bg:#0b1020;
+    --surface:#0f172a;
+    --panel:#111b33;
+    --text:#e6eaf2;
+    --muted:#a3adc2;
+    --link:#7aa2ff;
+    --accent:#f472b6;
+    --accent-2:#a78bfa;
+    --warn:#fbbf24;
+    --ok:#34d399;
+    --danger:#fb7185;
+    --chip:#17233e;
+    --border:#1d2a44;
+    --shadow: 0 10px 28px rgba(0,0,0,.35);
+    --radius:16px; --r-sm:12px;
+  }
+  [data-theme="light"]{
+    --bg:#f7fafc;
+    --surface:#ffffff;
+    --panel:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --link:#2563eb;
+    --accent:#db2777;
+    --accent-2:#7c3aed;
+    --warn:#f59e0b;
+    --ok:#22c55e;
+    --danger:#f43f5e;
+    --chip:#e2e8f0;
+    --border:#e5e7eb;
+    --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0; background:var(--bg); color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;
+    line-height:1.65}
+  a{color:var(--link); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:920px; margin:28px auto 100px; padding:0 18px}
+
+  header.hero{
+    background:linear-gradient(140deg, rgba(244,114,182,.15), rgba(167,139,250,.1));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow:var(--shadow);
+    text-align:center;
+  }
+
+  .hero h1{margin:0 0 8px; font-size: clamp(22px, 4vw, 32px)}
+  .hero .sub{margin:0; color:var(--muted); font-size:15px; line-height:1.5}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; justify-content:center}
+  .btn{
+    appearance:none; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); padding:10px 16px; border-radius:12px; cursor:pointer;
+    font-weight:700; box-shadow:var(--shadow); transition:.18s transform;
+    user-select:none; font-size:14px;
+  }
+  .btn:hover{transform: translateY(-1px)}
+  .btn:active{transform: translateY(0)}
+  .btn.primary{background:var(--link); color:#fff; border-color:transparent}
+  .btn.success{background:var(--ok); color:#00140a; border-color:transparent}
+  .btn.warn{background:var(--warn); color:#1b1200; border-color:transparent}
+  .btn.danger-btn{background:var(--danger); color:#fff; border-color:transparent}
+  .btn.ghost{background:transparent}
+
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px; box-shadow:var(--shadow); margin-top:22px; position:relative;}
+  .card h2{margin:0 0 16px; font-size: clamp(18px, 3vw, 24px); color:var(--accent)}
+  .card h3{color:var(--accent-2); margin-top: 1.5rem; margin-bottom:0.5rem}
+  .card h4{color:var(--link); margin-top: 1.2rem; margin-bottom: 0.5rem; font-size:16px}
+
+  .callout{border-left:6px solid var(--accent); background:linear-gradient(90deg, rgba(244,114,182,.14), transparent);
+    padding:14px 16px; border-radius: var(--r-sm); margin:14px 0}
+  .callout.ex{border-left-color:var(--accent-2); background:linear-gradient(90deg, rgba(167,139,250,.14), transparent)}
+  .callout.points{border-left-color:#60a5fa; background:linear-gradient(90deg, rgba(96,165,250,.14), transparent)}
+  .callout.warn-box{border-left-color:var(--warn); background:linear-gradient(90deg, rgba(251,191,36,.14), transparent)}
+  .callout.ok{border-left-color:var(--ok); background:linear-gradient(90deg, rgba(52,211,153,.14), transparent)}
+  .callout.danger{border-left-color:var(--danger); background:linear-gradient(90deg, rgba(251,113,133,.14), transparent)}
+
+  mark{background:linear-gradient(180deg, rgba(250,204,21,.36), rgba(250,204,21,.18)); border-radius:4px; padding:0 .2em}
+  ul,ol{margin-top:8px; padding-left:24px}
+  li{margin-bottom:6px}
+  .muted{color:var(--muted)}
+  blockquote{border-left:3px solid var(--accent-2); margin:14px 0; padding:10px 16px; background:rgba(167,139,250,.08); border-radius:0 8px 8px 0; font-style:italic;}
+
+  .toc{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+  .toc a{padding:10px 14px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--link); font-weight:700; font-size:13px; transition:.15s}
+  .toc a:hover{background:var(--link); color:#fff; text-decoration:none}
+
+  .time-box{display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin:16px 0}
+  .time-item{background:var(--chip); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center}
+  .time-item .num{font-size:28px; font-weight:800; color:var(--accent)}
+  .time-item .label{font-size:13px; color:var(--muted); margin-top:4px}
+
+  .question-card{border:2px solid var(--accent); background:linear-gradient(135deg, rgba(244,114,182,.05), rgba(167,139,250,.05))}
+  .question-title{font-size:18px; font-weight:800; color:var(--text); margin-bottom:16px; padding:12px 16px; background:rgba(244,114,182,.1); border-radius:10px; display:flex; align-items:center; gap:10px}
+  .question-title .emoji{font-size:24px}
+
+  .copybar{position:absolute; top:12px; right:12px}
+
+  .auteur{background:var(--chip); padding:3px 10px; border-radius:20px; font-size:13px; font-weight:600; color:var(--accent-2); white-space:nowrap}
+
+  table.data{width:100%; border-collapse:collapse; font-size:14px; margin:14px 0;}
+  table.data th, table.data td{padding:10px 8px; border:1px solid var(--border); text-align:left;}
+  table.data th{background:var(--chip); font-weight:700;}
+  table.data tr:nth-child(even){background:rgba(122,162,255,.03);}
+
+  .plan-box{background:var(--surface); border:2px dashed var(--border); border-radius:12px; padding:16px; margin:16px 0}
+  .plan-box h4{margin-top:0; color:var(--ok)}
+
+  .compare-grid{display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin:16px 0}
+  .compare-card{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px}
+  .compare-card h4{margin-top:0; margin-bottom:12px}
+
+  @media print{
+    .toolbar, .copybar, .toc{display:none !important}
+    body{background:#fff; color:#000}
+    .card{break-inside: avoid; border-color:#ddd; box-shadow:none}
+    .callout{break-inside:avoid}
+  }
+</style>
+</head>
+<body data-theme="dark">
+<div class="container">
+  <header class="hero">
+    <h1>📚 Sociologie de l'Éducation — Partie 1 & 2</h1>
+    <p class="sub">Préparation aux questions de partiel : Massification et Inégalités<br>
+    <strong>Réponses développées et structurées (Type Partiel)</strong></p>
+    <div class="toolbar">
+      <button class="btn" id="toggleTheme">🌗 Mode clair/sombre</button>
+      <button class="btn warn" id="btnPrint">🖨️ Imprimer / PDF</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>📋 Sommaire</h2>
+    <div class="toc">
+      <a href="#q1">1️⃣ Massification scolaire</a>
+      <a href="#q2">2️⃣ Massification vs Démocratisation</a>
+      <a href="#q3">3️⃣ Inégalités persistantes</a>
+      <a href="#q4">4️⃣ Réussite vs Parcours</a>
+    </div>
+  </div>
+
+  <section class="card question-card" id="q1">
+    <div class="copybar"><button class="btn ghost" onclick="copySection('#q1')">📋 Copier</button></div>
+    
+    <div class="question-title">
+      <span class="emoji">❓</span>
+      En quoi peut-on parler de massification scolaire au cours du XXe siècle ?
+    </div>
+
+    <div class="plan-box">
+      <h4>📋 Structure du développement</h4>
+      <ol>
+        <li><strong>Introduction :</strong> Définition de la massification et contexte historique (passage de l'école élitiste à l'école de masse).</li>
+        <li><strong>I. La généralisation de l'accès au secondaire :</strong> La "première explosion scolaire" (Prost) et l'unification du collège.</li>
+        <li><strong>II. L'intégration de la voie professionnelle :</strong> Scolarisation des apprentissages et allongement des études.</li>
+        <li><strong>III. La généralisation de l'accès au baccalauréat :</strong> La "seconde explosion scolaire" et l'objectif des 80%.</li>
+        <li><strong>Conclusion :</strong> Bilan quantitatif : un changement d'échelle majeur.</li>
+      </ol>
+    </div>
+
+    <h3>📝 Réponse détaillée</h3>
+
+    <div class="callout ok">
+      <p><strong>INTRODUCTION</strong></p>
+    </div>
+
+    <p>Le système éducatif français a connu, tout au long du XXe siècle, une transformation structurelle et quantitative majeure que les sociologues qualifient de <mark>massification scolaire</mark>. Ce terme désigne l'ouverture progressive de l'école à une part grandissante de la population, se traduisant par un allongement de la durée des études et une augmentation spectaculaire des effectifs scolarisés à tous les niveaux. [cite_start]Au début du siècle, l'école fonctionnait selon une logique de cloisonnement social strict ; aujourd'hui, elle accueille plus de 12 millions d'élèves[cite: 310]. En quoi ce processus s'est-il manifesté et quelles en sont les étapes clés ? Pour répondre à cette question, nous analyserons les différentes vagues d'« explosion scolaire » décrites par l'historien <span class="auteur">Antoine Prost (1986)</span>, en examinant d'abord l'ouverture du secondaire, puis l'intégration de la voie professionnelle, pour finir sur la généralisation de l'accès au baccalauréat.</p>
+
+    <div class="callout points">
+      <p><strong>I. LA PREMIÈRE EXPLOSION SCOLAIRE : L'OUVERTURE DU SECONDAIRE ET DU COLLÈGE UNIQUE</strong></p>
+    </div>
+
+    <p>Pour comprendre l'ampleur de la massification, il faut rappeler qu'avant les années 1960, le système scolaire français était dual. Il séparait nettement l'école du peuple (le primaire, débouchant sur le certificat d'études et la vie active) de l'école des notables (les lycées, payants et sélectifs, menant au baccalauréat). La première phase de massification, qualifiée de « première explosion scolaire » par <span class="auteur">Antoine Prost</span>, correspond à la généralisation de l'accès à l'enseignement secondaire.</p>
+    [cite_start]<p>Ce mouvement s'amorce avec la réforme Berthoin de 1959, qui prolonge la scolarité obligatoire jusqu'à 16 ans, et se concrétise véritablement avec la mise en place du <mark>« collège unique »</mark> en 1975 (réforme Haby)[cite: 860]. L'objectif politique était d'unifier les parcours : tous les élèves, quelle que soit leur origine sociale, accèdent désormais à la classe de 6ème et suivent un enseignement commun jusqu'à la fin de la 3ème. C'est une rupture historique avec la logique de séparation précoce qui prévalait auparavant. Cette période marque la fin de la « scolarisation courte » et l'entrée massive des enfants des classes populaires dans le cycle secondaire.</p>
+
+    <div class="callout ex">
+      <p><strong>II. LA SCOLARISATION DE L'ENSEIGNEMENT TECHNIQUE ET PROFESSIONNEL</strong></p>
+    </div>
+
+    <p>La massification ne s'est pas limitée à l'enseignement général ; elle est également passée par une transformation profonde de l'enseignement technique et professionnel. Historiquement, l'apprentissage des métiers se faisait « sur le tas » ou dans des centres d'apprentissage séparés de l'institution scolaire classique. Au cours du XXe siècle, on assiste à une <mark>scolarisation de la formation professionnelle</mark>.</p>
+    <p>L'école a progressivement intégré ces filières en créant des diplômes techniques et professionnels reconnus (CAP, BEP, Bacs Technologiques). Cette intégration a eu pour effet mécanique d'allonger la durée de présence des jeunes au sein de l'institution scolaire, retardant d'autant leur entrée sur le marché du travail. L'école est ainsi devenue le lieu central de formation pour la quasi-totalité de la jeunesse, y compris pour ceux se destinant à des métiers manuels ou techniques, contribuant fortement à l'augmentation des effectifs globaux.</p>
+
+    <div class="callout warn-box">
+      <p><strong>III. LA SECONDE EXPLOSION SCOLAIRE : VERS LES 80% AU BAC</strong></p>
+    </div>
+
+    <p>Une « seconde explosion scolaire » survient dans les années 1980-1990, caractérisée cette fois par l'ouverture massive des portes du lycée. [cite_start]Cette phase est impulsée par une volonté politique forte, symbolisée par la loi d'orientation de 1989 qui fixe l'objectif d'amener <mark>« 80 % d'une classe d'âge au niveau du baccalauréat »</mark> (contre à peine 20 % en 1970 et 30 % en 1985) [cite: 359-380].</p>
+    [cite_start]<p>Pour atteindre cet objectif, l'État ne s'est pas contenté d'ouvrir les filières générales ; il a diversifié l'offre de certification avec la création du <strong>baccalauréat professionnel</strong> en 1985 (première session en 1987)[cite: 352]. Cette innovation a été décisive : elle a permis aux élèves issus de BEP ou de CAP de poursuivre leurs études jusqu'au bac, créant un nouveau flux massif de bacheliers. [cite_start]Les statistiques sont éloquentes : la proportion de bacheliers dans une génération a bondi, passant d'environ 30 % en 1985 à près de 63 % en 1995, pour dépasser les 80 % en 2019[cite: 379]. [cite_start]Cette massification du secondaire a logiquement entraîné, par effet de domino, une massification de l'enseignement supérieur, qui accueille aujourd'hui près de 3 millions d'étudiants[cite: 311].</p>
+
+    <div class="callout">
+      <p><strong>CONCLUSION</strong></p>
+    </div>
+
+    <p>En conclusion, on peut légitimement parler de massification scolaire car le système éducatif français a radicalement changé d'échelle et de nature au cours du XXe siècle. Il est passé d'une structure malthusienne et sélective, réservant le savoir secondaire à une élite sociale restreinte, à un système unifié accueillant la quasi-totalité d'une classe d'âge jusqu'à 16 ans, et la majorité jusqu'à 18 ans. [cite_start]Avec 12,3 millions d'élèves aujourd'hui [cite: 310] et un taux de bacheliers multiplié par quatre en cinquante ans, l'école est devenue une expérience commune à toute une génération. Toutefois, si la massification est un fait quantitatif indéniable, elle ne doit pas masquer la persistance de fortes inégalités internes, posant la question de savoir si cette ouverture numérique s'est accompagnée d'une réelle démocratisation.</p>
+  </section>
+
+  <section class="card question-card" id="q2">
+    <div class="copybar"><button class="btn ghost" onclick="copySection('#q2')">📋 Copier</button></div>
+    
+    <div class="question-title">
+      <span class="emoji">❓</span>
+      La massification scolaire est-elle synonyme de démocratisation scolaire ?
+    </div>
+
+    <div class="plan-box">
+      <h4>📋 Structure du développement</h4>
+      <ol>
+        <li><strong>Introduction :</strong> Problématisation sur la distinction entre l'accès (quantitatif) et l'égalité des chances (qualitatif).</li>
+        <li><strong>I. Démocratisation quantitative vs qualitative (Prost) :</strong> L'accès s'est élargi (réussite quantitative) mais les écarts sociaux de réussite demeurent (échec qualitatif).</li>
+        <li><strong>II. Le phénomène de démocratisation ségrégative (Merle) :</strong> La "filiarisation" du système et le déplacement des inégalités vers les filières et les options.</li>
+        <li><strong>III. L'exclusion différée et les "exclus de l'intérieur" :</strong> L'analyse critique de Bourdieu, Champagne et Oeuvrard sur la relégation douce au sein de l'école.</li>
+        <li><strong>Conclusion :</strong> Une massification en "trompe-l'œil", plus d'élèves mais une reproduction sociale maintenue.</li>
+      </ol>
+    </div>
+
+    <h3>📝 Réponse détaillée</h3>
+
+    <div class="callout ok">
+      <p><strong>INTRODUCTION</strong></p>
+    </div>
+
+    <p>L'ouverture massive du système scolaire français au XXe siècle, ou massification, a permis à des millions d'enfants, notamment issus des classes populaires, d'accéder à des niveaux d'études que leurs parents n'avaient jamais atteints. Cependant, suffit-il d'ouvrir les portes de l'école pour garantir l'égalité des chances et la justice sociale ? La sociologie de l'éducation invite à ne pas confondre la croissance des effectifs avec la réduction des inégalités. La massification est-elle synonyme de démocratisation ? Pour répondre à cette question, nous utiliserons la distinction fondamentale d'Antoine Prost entre démocratisation quantitative et qualitative, avant d'aborder le concept de démocratisation ségrégative développé par Pierre Merle, pour montrer que les inégalités se sont moins résorbées qu'elles ne se sont déplacées.</p>
+
+    <div class="callout points">
+      <p><strong>I. LA DISTINCTION ENTRE DÉMOCRATISATION QUANTITATIVE ET QUALITATIVE</strong></p>
+    </div>
+
+    <p>Pour analyser les effets de la massification, l'historien <span class="auteur">Antoine Prost (1986)</span> propose une distinction conceptuelle essentielle. [cite_start]Il identifie d'abord la <strong>« démocratisation quantitative »</strong>, qui correspond à la croissance de l'enseignement, l'allongement de la durée des études et l'accès d'une part croissante de la population à des diplômes comme le baccalauréat[cite: 393]. Sur ce plan, la réussite est indéniable : le système s'est ouvert et le niveau d'instruction global de la population s'est élevé.</p>
+    <p>Cependant, Prost oppose à cela la <strong>« démocratisation qualitative »</strong>. [cite_start]Celle-ci impliquerait une réduction effective des inégalités de chances entre les catégories sociales, c'est-à-dire une réduction des « différences sociales entre scolarités »[cite: 395]. Or, les données sociologiques montrent que la massification ne s'est pas accompagnée d'une telle démocratisation qualitative. Si les enfants d'ouvriers vont plus loin qu'avant, l'écart avec les enfants de cadres s'est maintenu, voire déplacé. L'école s'est ouverte, mais la hiérarchie sociale des parcours scolaires est restée très forte, empêchant une véritable égalisation des destins.</p>
+
+    <div class="callout ex">
+      <p><strong>II. LE CONCEPT DE DÉMOCRATISATION SÉGRÉGATIVE (PIERRE MERLE)</strong></p>
+    </div>
+
+    <p>Le sociologue <span class="auteur">Pierre Merle (2000)</span> va plus loin en proposant le concept de <mark>« démocratisation ségrégative »</mark>. Il montre que l'ouverture de l'accès aux différents niveaux du système éducatif s'est faite au prix d'une différenciation interne accrue. [cite_start]On assiste à une <strong>« filiarisation »</strong> de l'école : les flux d'élèves ne se mélangent pas, mais se répartissent dans des filières socialement hiérarchisées[cite: 400].</p>
+    <p>Concrètement, alors que les enfants des classes favorisées continuent de monopoliser les filières générales les plus prestigieuses (Bac S autrefois, spécialités scientifiques aujourd'hui) et les filières d'élite du supérieur (CPGE, grandes écoles), les enfants des classes populaires accèdent au lycée et au baccalauréat principalement via les filières professionnelles et technologiques. L'inégalité ne se joue plus sur le fait d'être scolarisé ou non ("y aller ou pas"), mais sur le type de bac préparé et l'établissement fréquenté. La massification a donc créé une ségrégation interne où tous ont un diplôme, mais où ces diplômes n'ont pas la même valeur sociale ni économique.</p>
+
+    <div class="callout warn-box">
+      <p><strong>III. EXCLUSION DIFFÉRÉE ET « EXCLUS DE L'INTÉRIEUR »</strong></p>
+    </div>
+
+    <p>Enfin, la sociologie critique souligne que la sélection sociale n'a pas disparu ; elle a simplement changé de forme et de temporalité. [cite_start]<span class="auteur">Françoise Oeuvrard (1979)</span> parle d'<strong>« élimination différée »</strong>[cite: 787]: là où le système éliminait brutalement les élèves populaires à la fin du primaire autrefois, il les conserve désormais pour les orienter progressivement vers des voies de relégation. [cite_start]Ce processus crée ce que <span class="auteur">Pierre Bourdieu et Patrick Champagne (1993)</span> appellent les <strong>« exclus de l'intérieur »</strong>[cite: 790].</p>
+    <p>Il s'agit d'élèves qui sont physiquement présents dans l'établissement (au collège ou au lycée professionnel), mais qui ont décroché intellectuellement et psychologiquement. Ils vivent leur scolarité sans lui donner de sens, dans un sentiment d'échec et d'ennui, maintenus dans le système pour éviter le chômage précoce mais sans perspective de mobilité réelle. Pour ces élèves, la massification ne signifie pas une opportunité, mais une expérience prolongée de la domination scolaire.</p>
+
+    <div class="callout">
+      <p><strong>CONCLUSION</strong></p>
+    </div>
+
+    <p>En conclusion, la massification scolaire n'est absolument pas synonyme de démocratisation au sens plein du terme. Si la France a réussi sa démocratisation quantitative en ouvrant l'accès au baccalauréat à la majorité d'une génération, elle a échoué à réaliser une démocratisation qualitative. Le système scolaire reste marqué par une forte reproduction sociale, transformant les anciennes inégalités d'accès en nouvelles inégalités de parcours et de filières (démocratisation ségrégative). L'école française distribue plus de diplômes qu'auparavant, mais elle continue de distribuer des positions sociales très inégales en fonction de l'origine des élèves.</p>
+  </section>
+
+  <section class="card question-card" id="q3">
+    <div class="copybar"><button class="btn ghost" onclick="copySection('#q3')">📋 Copier</button></div>
+    
+    <div class="question-title">
+      <span class="emoji">❓</span>
+      Quels types d’inégalités scolaires perdurent dans le système français ?
+    </div>
+
+    <div class="plan-box">
+      <h4>📋 Structure du développement</h4>
+      <ol>
+        <li><strong>Introduction :</strong> Constat d'un système français particulièrement inégalitaire malgré la massification. Annonce des trois dimensions.</li>
+        <li><strong>I. Les inégalités liées à l'origine sociale :</strong> Le déterminant majeur. Écarts massifs dès le primaire, dans le redoublement et l'orientation (données DEPP).</li>
+        <li><strong>II. Les inégalités de genre (sexe) :</strong> Le paradoxe de la meilleure réussite des filles couplée à une orientation moins rentable (Baudelot & Establet, Duru-Bellat).</li>
+        <li><strong>III. Les inégalités liées à l'origine migratoire :</strong> Une inégalité complexe, souvent réductible à l'inégalité sociale (Vallet & Caille).</li>
+        <li><strong>Conclusion :</strong> Des inégalités qui se cumulent pour peser sur le destin scolaire de l'individu.</li>
+      </ol>
+    </div>
+
+    <h3>📝 Réponse détaillée</h3>
+
+    <div class="callout ok">
+      <p><strong>INTRODUCTION</strong></p>
+    </div>
+
+    <p>Malgré des décennies de politiques de massification visant à réduire les écarts, le système éducatif français demeure l'un des plus inégalitaires des pays de l'OCDE, où l'origine des élèves pèse de manière déterminante sur leur destin scolaire. Loin d'être un sanctuaire neutre appliquant une méritocratie pure, l'école est traversée et structurée par plusieurs types d'inégalités qui se superposent et se cumulent. Quels sont ces types d'inégalités persistantes qui caractérisent l'école française ? Pour répondre à cette question, nous examinerons successivement le poids écrasant de l'origine sociale, les inégalités paradoxales liées au genre, et enfin la complexité des inégalités liées à l'origine migratoire.</p>
+
+    <div class="callout points">
+      <p><strong>I. LES INÉGALITÉS LIÉES À L'ORIGINE SOCIALE</strong></p>
+    </div>
+
+    <p>L'origine sociale (mesurée par la catégorie socio-professionnelle des parents, ou PCS) reste le facteur le plus puissant pour expliquer les inégalités scolaires en France. Les données de la <span class="auteur">DEPP</span> (Direction de l'évaluation, de la prospective et de la performance) montrent que ces inégalités sont précoces, cumulatives et massives.</p>
+    [cite_start]<p>Dès l'entrée au CP, les écarts sont déjà visibles : un enfant d'enseignant obtient en moyenne 12 points de plus (sur 100) aux évaluations nationales qu'un enfant d'ouvrier[cite: 777]. Cet écart initial ne se résorbe pas, il s'amplifie. [cite_start]En termes de parcours, les enfants d'ouvriers inactifs ont un taux de redoublement en primaire de 48 %, contre seulement 5 % pour les enfants de cadres[cite: 765]. [cite_start]Cette sélection sociale se poursuit lors de l'orientation : 88 % des enfants de cadres accèdent à une Seconde Générale et Technologique, contre seulement 44 % des enfants d'ouvriers non qualifiés[cite: 765]. Enfin, le type de baccalauréat obtenu est socialement marqué : le Bac général reste la norme et la chasse gardée des classes supérieures, tandis que les Bacs professionnels accueillent majoritairement les enfants des classes populaires.</p>
+
+    <div class="callout ex">
+      <p><strong>II. LES INÉGALITÉS LIÉES AU GENRE</strong></p>
+    </div>
+
+    <p>Il existe un deuxième type d'inégalités, liées au sexe, qui présentent un caractère paradoxal. [cite_start]Comme l'ont mis en évidence <span class="auteur">Christian Baudelot et Roger Establet (1992)</span> dans leur ouvrage <em>Allez les filles !</em> [cite: 878][cite_start], les filles réussissent scolairement mieux que les garçons sur presque tous les tableaux : elles redoublent moins, ont de meilleurs résultats au Brevet et sont plus nombreuses à obtenir le baccalauréat [cite: 884-886].</p>
+    <p>Cependant, cette réussite scolaire ne se convertit pas en égalité professionnelle ou sociale. <span class="auteur">Marie Duru-Bellat (1990)</span> explique que les filles subissent une inégalité d'orientation. Malgré leurs meilleures notes, elles s'orientent (ou sont orientées) moins souvent vers les filières scientifiques les plus prestigieuses, les classes préparatoires scientifiques ou les écoles d'ingénieurs. Elles investissent massivement les filières littéraires ou les carrières sanitaires et sociales, qui sont souvent moins rémunératrices et offrent des carrières moins valorisées socialement. Il s'agit ici d'une inégalité qualitative où la réussite scolaire est freinée par une socialisation de genre et des stéréotypes intériorisés.</p>
+
+    <div class="callout warn-box">
+      <p><strong>III. LES INÉGALITÉS LIÉES À L'ORIGINE MIGRATOIRE</strong></p>
+    </div>
+
+    <p>Enfin, la question des inégalités liées à l'immigration est plus complexe à analyser. [cite_start]Les données brutes montrent effectivement que les enfants issus de l'immigration ont des parcours plus chaotiques, des taux de redoublement plus élevés et des résultats moyens plus faibles que les élèves natifs[cite: 920].</p>
+    <p>Toutefois, les sociologues <span class="auteur">Vallet et Caille (1996)</span> ont démontré, grâce à l'analyse statistique « toutes choses égales par ailleurs », que cette sous-performance n'est pas liée à l'origine culturelle ou ethnique en soi. [cite_start]Elle s'explique presque entièrement par les caractéristiques socio-économiques des familles immigrées, qui appartiennent majoritairement aux classes populaires[cite: 935]. [cite_start]Leur étude révèle même un fait contre-intuitif : à milieu social, diplôme des parents et structure familiale identiques, les enfants d'immigrés réussissent <strong>aussi bien, voire mieux</strong> que les élèves natifs[cite: 936]. Cette « sur-réussite » relative s'explique souvent par une très forte aspiration à la mobilité sociale et une mobilisation intense des familles immigrées autour de l'école.</p>
+
+    <div class="callout">
+      <p><strong>CONCLUSION</strong></p>
+    </div>
+
+    <p>En conclusion, le système scolaire français est le théâtre d'une superposition d'inégalités. Si l'inégalité sociale (liée à la profession et au capital culturel des parents) reste le déterminant majeur et le plus puissant de la réussite scolaire, elle se croise avec des logiques de genre (une réussite des filles qui peine à se traduire en pouvoir) et d'origine (souvent corrélée à la précarité sociale). Ces inégalités perdurent malgré la massification, faisant de l'école une instance qui, selon la formule de Bourdieu, tend davantage à reproduire les hiérarchies sociales existantes qu'à les bousculer.</p>
+  </section>
+
+  <section class="card question-card" id="q4">
+    <div class="copybar"><button class="btn ghost" onclick="copySection('#q4')">📋 Copier</button></div>
+    
+    <div class="question-title">
+      <span class="emoji">❓</span>
+      Pourriez-vous expliquer ce que sont les inégalités de réussite et les inégalités de parcours ?
+    </div>
+
+    <div class="plan-box">
+      <h4>📋 Structure du développement</h4>
+      <ol>
+        <li><strong>Introduction :</strong> Distinction analytique nécessaire pour comprendre la fabrique des inégalités scolaires.</li>
+        <li><strong>I. Les inégalités de réussite (dimension cognitive) :</strong> Différences de performances, de notes et d'acquisition de compétences dès le plus jeune âge.</li>
+        <li><strong>II. Les inégalités de parcours (dimension stratégique) :</strong> Différences dans les choix d'orientation, les options et la durée des études.</li>
+        <li><strong>III. L'articulation des deux (l'effet Boudon) :</strong> Explication par les choix rationnels montrant qu'à notes égales, les choix diffèrent selon le milieu social.</li>
+        <li><strong>Conclusion :</strong> Deux mécanismes complémentaires qui verrouillent le destin social des élèves.</li>
+      </ol>
+    </div>
+
+    <h3>📝 Réponse détaillée</h3>
+
+    <div class="callout ok">
+      <p><strong>INTRODUCTION</strong></p>
+    </div>
+
+    <p>Pour analyser finement les mécanismes de reproduction sociale à l'école, la sociologie de l'éducation opère une distinction conceptuelle essentielle entre deux facettes de l'inégalité : les <mark>inégalités de réussite</mark> et les <mark>inégalités de parcours</mark> (ou d'orientation). Bien que ces deux phénomènes soient intimement liés dans la réalité des élèves, ils relèvent de logiques distinctes qui se cumulent pour produire les destins scolaires différenciés que l'on observe. En quoi consistent précisément ces deux types d'inégalités et comment s'articulent-elles pour pénaliser les élèves des classes populaires ? Nous définirons d'abord chaque notion avant de montrer, notamment via les travaux de Boudon, comment elles interagissent.</p>
+
+    <div class="callout points">
+      <p><strong>I. LES INÉGALITÉS DE RÉUSSITE : LA DIMENSION COGNITIVE</strong></p>
+    </div>
+
+    <p>Les inégalités de réussite renvoient aux <strong>performances scolaires</strong> pures, c'est-à-dire à la mesure des acquis, des savoirs et des compétences des élèves. Elles se manifestent concrètement par les notes, les résultats aux évaluations nationales ou l'obtention des diplômes. Il s'agit de la capacité de l'élève à se conformer aux exigences académiques de l'institution.</p>
+    <p>Ces inégalités sont visibles très tôt dans la scolarité. Les études montrent par exemple que dès l'entrée au cours préparatoire (CP), des écarts cognitifs importants existent déjà entre les enfants selon leur origine sociale (écarts de langage, de familiarité avec l'écrit). [cite_start]Comme nous l'avons vu précédemment, un enfant de cadre obtient de meilleurs résultats moyens qu'un enfant d'ouvrier[cite: 777]. Cette inégalité est souvent expliquée par la sociologie de <span class="auteur">Pierre Bourdieu</span> comme le résultat d'une inégalité de capital culturel : les enfants des classes favorisées héritent de leur famille une culture et un langage proches de ceux exigés par l'école, ce qui favorise leur réussite académique immédiate.</p>
+
+    <div class="callout ex">
+      <p><strong>II. LES INÉGALITÉS DE PARCOURS : LA DIMENSION STRATÉGIQUE</strong></p>
+    </div>
+
+    <p>Les inégalités de parcours (ou d'orientation) concernent les <strong>trajectoires</strong> suivies par les élèves au sein du système scolaire. Elles ne dépendent pas uniquement du niveau scolaire, mais des <strong>décisions</strong> prises aux moments clés de l'orientation (choix de filières, d'options, poursuite ou arrêt des études).</p>
+    <p>Ces inégalités se manifestent par le fait que, statistiquement, les élèves de milieux populaires s'orientent plus souvent vers des filières courtes, professionnelles ou moins prestigieuses, tandis que les élèves favorisés visent les filières longues et sélectives. Ces choix d'orientation sont socialement marqués : on constate une auto-sélection ou une auto-censure de la part des familles populaires qui, par prudence ou méconnaissance du système, « osent » moins demander les filières d'élite.</p>
+
+    <div class="callout warn-box">
+      <p><strong>III. L'ARTICULATION ENTRE RÉUSSITE ET PARCOURS (L'EFFET BOUDON)</strong></p>
+    </div>
+
+    <p>Le point crucial de l'analyse sociologique, mis en lumière notamment par <span class="auteur">Raymond Boudon (1973)</span>, est que les inégalités de parcours ne sont pas la simple conséquence des inégalités de réussite. Elles possèdent une autonomie propre. [cite_start]On constate statistiquement qu'<strong>à réussite scolaire égale</strong> (c'est-à-dire avec exactement les mêmes notes moyennes), les choix d'orientation divergent considérablement selon le milieu social[cite: 950].</p>
+    <p>Ainsi, un enfant de cadre ayant une moyenne "juste" tentera presque systématiquement le passage en Seconde Générale, alors qu'un enfant d'ouvrier avec la même moyenne s'orientera (ou sera orienté par sa famille) vers un Bac Professionnel ou un CAP. [cite_start]Boudon explique cela par un calcul rationnel coût/risque/bénéfice[cite: 100]: pour une famille populaire, viser des études longues représente un coût élevé et un risque d'échec important pour un bénéfice incertain, d'où une stratégie de prudence. À l'inverse, pour une famille favorisée, la poursuite d'études est un impératif pour éviter le déclassement social.</p>
+
+    <div class="callout">
+      <p><strong>CONCLUSION</strong></p>
+    </div>
+
+    <p>En résumé, le drame de l'inégalité scolaire en France réside dans le cumul de ces deux mécanismes. D'une part, les élèves défavorisés subissent des <strong>inégalités de réussite</strong> (ils ont en moyenne de moins bonnes notes car l'école valorise la culture bourgeoise). D'autre part, ils subissent des <strong>inégalités de parcours</strong> (même quand ils ont de bonnes notes, ils s'orientent vers des filières moins rentables par auto-censure). Ces deux inégalités s'additionnent pour verrouiller la reproduction sociale et limiter drastiquement les possibilités de mobilité ascendante par l'école.</p>
+  </section>
+
+</div>
+
+<script>
+document.getElementById('toggleTheme').addEventListener('click', () => {
+  document.body.setAttribute('data-theme', 
+    document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+});
+
+document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+function copySection(selector) {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText.trim()).then(() => {
+    const btn = el.querySelector('.copybar .btn');
+    if (btn) {
+      const originalText = btn.textContent;
+      btn.textContent = '✅ Copié !';
+      setTimeout(() => btn.textContent = originalText, 1500);
+    }
+  }).catch(err => {
+    console.error('Erreur de copie:', err);
+  });
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>
